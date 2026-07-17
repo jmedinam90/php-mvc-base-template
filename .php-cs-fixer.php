@@ -3,7 +3,7 @@
 $finder = PhpCsFixer\Finder::create()
     ->in([
         __DIR__ . '/src/controllers',
-        __DIR__ . '/src/services/app',
+        __DIR__ . '/src/services/',
         __DIR__ . '/src/helpers'
     ])
     ->name('*.php');
