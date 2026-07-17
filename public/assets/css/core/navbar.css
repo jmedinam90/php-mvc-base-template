@@ -1,0 +1,494 @@
+/* ========================================
+   NAVBAR - BASE
+======================================== */
+.app-navbar .navbar {
+    width: 100%;
+    height: var(--navbar-height);
+    background: var(--theme-navbar-bg);
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--theme-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    z-index: 1200;
+}
+
+/* ========================================
+   NAVBAR - TOGGLE
+======================================== */
+.navbar-brand, .nav-toggle { color: var(--theme-text); }
+.nav-toggle { font-size: 18px; padding: 6px 10px; border: 0; background: transparent; }
+.nav-toggle, .nav-toggle i, .nav-toggle:focus, .nav-toggle:active, .nav-toggle:focus-visible {
+    color: var(--theme-text) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+.nav-toggle:hover { color: var(--theme-text); background: rgba(255, 255, 255, 0.15); border-radius: 6px; opacity: .85; }
+
+/* ========================================
+   NAVBAR - SYSTEM NAME
+======================================== */
+.navbar-center { position: static; transform: none; display: flex; align-items: center; margin-left: 18px; flex: 1; }
+.navbar-system-name { font-size: 25px; font-weight: 700; color: var(--siap-blue); letter-spacing: 0.5px; white-space: nowrap; }
+.navbar-system-name-short { display: none; }
+
+/* ========================================
+   NAVBAR - RIGHT ICONS
+======================================== */
+.right-nav-link .nav-action { position: relative; color: var(--theme-text); font-size: 22px; padding: 10px 15px !important; }
+.right-nav-link .nav-action:hover {
+    background: rgba(7, 31, 69, 0.06);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--theme-text);
+}
+.right-nav-link .dropdown { position: relative; }
+.right-nav-link .dropdown-menu { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
+
+/* ========================================
+   NAVBAR - BADGES / DOTS
+======================================== */
+.nav-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0b3b75, #071f45);
+    border-radius: 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 0 2px #ffffff;
+}
+.nav-dot {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #0b3b75, #071f45);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.25);
+    animation: notification-dot-pulse 1.6s ease-in-out infinite;
+}
+
+/* ========================================
+   NAVBAR - USER MENU
+======================================== */
+.user-trigger { display: block; text-decoration: none; }
+.user-trigger-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+    max-width: 340px;
+    padding: 9px 18px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid rgba(7, 31, 69, 0.18);
+    box-shadow: 0 0 15px 5px rgba(7, 31, 69, 0.12);
+}
+.user-trigger:hover .user-trigger-inner { border-color: var(--theme-text); }
+.user-avatar {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-info { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
+.user-name { font-size: 14px; font-weight: 700; color: var(--uai-blue); }
+.user-role { font-size: 12px; font-weight: 500; color: rgba(7, 31, 69, 0.68); }
+.user-profile-alert {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ff4d4f;
+    border: 2px solid #ffffff;
+    z-index: 10;
+    animation: pulse-alert 1.4s ease-in-out infinite;
+}
+.user-caret { display: inline-flex; align-items: center; transition: transform 0.25s ease; }
+.user-trigger[aria-expanded="true"] .user-caret { transform: rotate(180deg); }
+
+/* ========================================
+   NAVBAR - DROPDOWNS GENERAL
+======================================== */
+.navbar-dropdown {
+    position: absolute;
+    min-width: 260px;
+    padding: 8px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(7, 31, 69, 0.12);
+    box-shadow: 0 10px 25px rgba(7, 31, 69, 0.18);
+}
+.navbar-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    background: var(--uai-blue);
+    transform: translateX(-50%) rotate(45deg);
+    z-index: 1;
+}
+.app-navbar .dropdown-menu { background: var(--theme-card-bg); border: 1px solid var(--theme-border); }
+.app-navbar .dropdown-item, .app-navbar .dropdown-item-text { color: var(--theme-text); }
+.app-navbar .dropdown-item:hover { background: rgba(255, 255, 255, 0.12); color: var(--theme-text); }
+.navbar-header-default {
+    position: relative;
+    z-index: 2;
+    margin-top: -8px;
+    padding: 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--uai-blue);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.navbar-dropdown .btn {
+    width: 90% !important;
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 8px;
+    text-align: center !important;
+    transition: all 0.25s ease !important;
+}
+.navbar-dropdown .btn:hover { transform: scale(1.07); }
+
+/* ========================================
+   NAVBAR - MENSAJES
+======================================== */
+.navbar-message-wrapper { padding: 10px 12px; }
+.navbar-message-item {
+    position: relative;
+    width: 100%;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(7, 31, 69, 0.08);
+    border-radius: 10px;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.navbar-message-item:hover {
+    background: rgba(7, 31, 69, 0.04);
+    border-color: var(--uai-blue);
+    transform: scale(1.07);
+    box-shadow: 0 8px 18px rgba(7, 31, 69, 0.15);
+}
+.navbar-message-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(7, 31, 69, 0.06);
+    color: var(--uai-blue);
+    flex-shrink: 0;
+}
+.navbar-message-content { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.navbar-message-from { font-size: 11px; font-weight: 600; color: rgba(7, 31, 69, 0.6); }
+.navbar-message-title { font-size: 13px; font-weight: 700; color: var(--uai-blue); }
+.navbar-message-text { font-size: 12px; color: rgba(7, 31, 69, 0.65); }
+
+/* ========================================
+   NAVBAR - NOTIFICACIONES
+======================================== */
+.navbar-notification-card {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    grid-template-areas:
+        "icon content"
+        "icon action";
+    gap: 10px 12px;
+    align-items: center;
+    padding: 14px;
+    margin: 10px 12px;
+    border: 1px solid rgba(7, 31, 69, 0.10);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(7, 31, 69, 0.06);
+    transition: all 0.25s ease;
+}
+.navbar-notification-card:hover { transform: scale(1.07); border: 1px solid var(--uai-blue); }
+.navbar-notification-icon {
+    grid-area: icon;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(7, 31, 69, 0.06);
+    color: var(--uai-blue);
+    flex-shrink: 0;
+    box-shadow: none;
+    border: 0;
+}
+.navbar-notification-content { grid-area: content; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.navbar-notification-card .btn { grid-area: action; justify-self: center; }
+.navbar-notification-title { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--uai-blue); }
+.navbar-notification-text { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; color: rgba(7, 31, 69, 0.68); }
+
+/* ========================================
+   NAVBAR - PERFIL DROPDOWN
+======================================== */
+.navbar-dropdown.navbar-profile-dropdown { min-width: 310px; }
+.navbar-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--uai-blue);
+    color: #ffffff;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.navbar-profile-header .navbar-profile-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+.navbar-profile-header .navbar-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.navbar-profile-header .navbar-profile-info { display: flex; flex-direction: column; gap: 2px; }
+.navbar-profile-header .navbar-profile-name { font-size: 15px; font-weight: 700; color: #ffffff; }
+.navbar-profile-header .navbar-profile-role { font-size: 12px; color: rgba(255, 255, 255, 0.75); }
+.navbar-profile-switch-container {
+    display: block;
+    position: relative;
+    margin: 10px 0 6px;
+    padding: 0 18px;
+    transition: all 0.25s ease !important;
+}
+.navbar-profile-switch-container:hover { transform: scale(1.07); }
+.navbar-profile-action, .navbar-profile-mobile-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(7, 31, 69, 0.10);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--uai-blue);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.navbar-profile-action { width: calc(100% - 36px); margin: 10px 18px 0; padding: 12px 14px; text-align: left; }
+.navbar-profile-action:hover, .navbar-profile-mobile-action:hover {
+    background: var(--uai-blue);
+    color: #ffffff;
+    transform: scale(1.07);
+}
+.navbar-profile-action i { width: 18px; text-align: center; }
+.navbar-profile-footer { border-top: 1px solid rgba(7, 31, 69, 0.08); margin-top: 6px; padding-top: 6px; }
+.navbar-profile-footer .btn { width: 90% !important; transition: all 0.25s ease !important; }
+.navbar-profile-footer .btn:hover { transform: scale(1.07) !important; }
+.navbar-profile-mobile-actions { display: none; gap: 10px; width: calc(100% - 36px); margin: 10px 18px 0; }
+.navbar-profile-mobile-action { flex: 1; justify-content: center; padding: 12px 14px; }
+.navbar-profile-mobile-action i { color: inherit; }
+
+/* ========================================
+   THEME DEFAULT
+======================================== */
+body.theme-default .app-navbar .nav-link, body.theme-default .app-navbar .nav-link i { color: #0b3b75 !important; }
+body.theme-default .app-navbar .nav-link:hover { background: rgba(11, 59, 117, 0.08); }
+body.theme-default .app-navbar .dropdown-menu { background: #ffffff; }
+body.theme-default .app-navbar .dropdown-item:hover { background: #eef3f8; }
+
+/* ========================================
+   THEME BLUE
+======================================== */
+body.theme-blue .user-trigger-inner { background: var(--uai-blue-light); border-color: rgba(255, 255, 255, 0.18); }
+body.theme-blue .user-name, body.theme-blue .user-role, body.theme-blue .user-caret { color: #ffffff; }
+body.theme-blue .dropdown-body { background: var(--uai-blue-light); }
+body.theme-blue .navbar-message-item { background: var(--uai-blue); border-color: rgba(255, 255, 255, 0.12); }
+body.theme-blue .navbar-message-title, body.theme-blue .navbar-message-from, body.theme-blue .navbar-message-text {
+    color: #ffffff;
+}
+body.theme-blue .navbar-message-icon { background: rgba(255, 255, 255, 0.10); color: #ffffff; }
+body.theme-blue .navbar-notification-card { background: var(--uai-blue); border-color: rgba(255, 255, 255, 0.12); }
+body.theme-blue .navbar-notification-title, body.theme-blue .navbar-notification-text { color: #ffffff; }
+body.theme-blue .navbar-notification-icon {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    box-shadow: none;
+    border: 0;
+}
+body.theme-blue .navbar-profile-switch-container .form-floating-uai { color: #ffffff; }
+body.theme-blue .navbar-profile-switch-container .form-select {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+body.theme-blue .navbar-profile-action, body.theme-blue .navbar-profile-mobile-action {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+body.theme-blue .navbar-profile-action:hover, body.theme-blue .navbar-profile-mobile-action:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* ========================================
+   THEME GREEN
+======================================== */
+body.theme-green .user-trigger-inner { background: var(--uai-green); border-color: rgba(255, 255, 255, 0.18); }
+body.theme-green .user-name, body.theme-green .user-role, body.theme-green .user-caret { color: #ffffff; }
+body.theme-green .navbar-dropdown::before, body.theme-green .navbar-header-default { background: var(--theme-navbar-bg); }
+body.theme-green .dropdown-body { background: var(--uai-green); }
+body.theme-green .navbar-message-item { background: var(--uai-green); border-color: rgba(255, 255, 255, 0.10); }
+body.theme-green .navbar-message-title, body.theme-green .navbar-message-from, body.theme-green .navbar-message-text {
+    color: #ffffff;
+}
+body.theme-green .navbar-message-icon { background: rgba(255, 255, 255, 0.10); color: #ffffff; }
+body.theme-green .navbar-notification-card { background: var(--uai-green); border-color: rgba(255, 255, 255, 0.10); }
+body.theme-green .navbar-notification-title, body.theme-green .navbar-notification-text { color: #ffffff; }
+body.theme-green .navbar-notification-icon {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    box-shadow: none;
+    border: 0;
+}
+body.theme-green .navbar-profile-header { background: var(--theme-navbar-bg); }
+body.theme-green .navbar-profile-switch-container .form-floating-uai { color: #ffffff; }
+body.theme-green .navbar-profile-switch-container .form-select {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+body.theme-green .navbar-profile-action, body.theme-green .navbar-profile-mobile-action {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+body.theme-green .navbar-profile-action:hover, body.theme-green .navbar-profile-mobile-action:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* ========================================
+   RESPONSIVE - LAPTOP CHICA
+======================================== */
+@media (min-width: 1025px) and (max-width: 1366px) {
+    .navbar-center { position: static; transform: none; flex: 1; margin-left: 18px; display: flex; align-items: center; }
+    .navbar-system-name { font-size: 20px; white-space: nowrap; }
+}
+
+/* ========================================
+   RESPONSIVE - TABLET HORIZONTAL
+======================================== */
+@media (min-width: 1025px) and (max-width: 1194px) and (orientation: landscape) {
+    .navbar-system-name { font-size: 17px; max-width: 440px; overflow: hidden; }
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .navbar-dropdown.navbar-profile-dropdown { min-width: 350px; margin-left: -25px; }
+    .navbar-system-name-full { display: none; }
+    .navbar-system-name-short { display: inline; }
+    .navbar-action-desktop { display: none !important; }
+    .user-profile-alert, .navbar-profile-mobile-actions { display: flex; }
+}
+
+@media (max-width: 768px) {
+    #wrapper.mobile-sidebar-open .app-navbar { left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); }
+    .app-navbar {
+        left: var(--sidebar-collapsed-width);
+        width: calc(100% - var(--sidebar-collapsed-width));
+        height: var(--navbar-height);
+    }
+    .app-navbar .navbar { padding: 0 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); z-index: 1200; }
+    .app-navbar .container-fluid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        gap: 6px;
+    }
+    .navbar-nav.me-auto { flex: 0 0 auto; }
+    .right-nav-link { margin-left: auto; flex-direction: row; align-items: center; gap: 4px; }
+    .right-nav-link>.nav-item { display: none; }
+    .right-nav-link>.nav-item:last-child { display: flex; }
+    .nav-toggle { font-size: 20px; padding: 8px 10px; }
+    .right-nav-link .nav-link { font-size: 18px; padding: 6px 7px !important; }
+    .nav-badge { top: 1px; right: 0; font-size: 9px; min-width: 15px; }
+    .right-nav-link .dropdown-menu {
+        position: fixed !important;
+        top: calc(var(--navbar-height) + 6px) !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: calc(100vw - 32px);
+        min-width: unset;
+        max-width: 340px;
+    }
+    .navbar-system-name-full, .navbar-action-desktop { display: none !important; }
+    .navbar-system-name-short { display: inline; }
+    .user-profile-alert, .navbar-profile-mobile-actions { display: flex; }
+}
+
+/* ========================================
+   RESPONSIVE - TELEFONO
+======================================== */
+@media (max-width: 576px) {
+    .navbar-system-name-full, .navbar-system-name-short { display: none !important; }
+}
+@media (max-width: 430px) {
+    .user-trigger-inner { min-width: 0; max-width: 170px; padding: 7px 10px; gap: 8px; }
+    .user-avatar { width: 32px; height: 32px; flex-shrink: 0; }
+    .user-name, .user-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* ========================================
+   RESPONSIVE - TELEFONO HORIZONTAL
+======================================== */
+@media (max-width: 932px) and (orientation: landscape) {
+    .navbar-system-name-full { display: none !important; }
+    .navbar-system-name-short { display: inline !important; }
+    .navbar-system-name { font-size: 14px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-trigger-inner { min-width: 210px; padding: 7px 14px; }
+    .user-avatar { width: 34px; height: 34px; }
+    .user-name { font-size: 13px; }
+    .user-role { font-size: 11px; }
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+@keyframes notification-dot-pulse {
+    0% { transform: scale(0.75); }
+    50% { transform: scale(1.50); }
+    100% { transform: scale(0.75); }
+}
+@keyframes pulse-alert {
+    0% { transform: scale(0.60); }
+    50% { transform: scale(1.50); }
+    100% { transform: scale(0.60); }
+}

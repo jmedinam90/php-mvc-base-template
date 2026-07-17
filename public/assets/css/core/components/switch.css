@@ -1,0 +1,95 @@
+/* ===== SWITCH UAI ===== */
+.uai-switch-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 48px;
+    padding: 0 14px;
+
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.uai-switch-label {
+    font-size: 13px;
+    font-weight: 700;
+
+    background: #071f45;
+    color: #ffffff;
+
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+/* Switch */
+.form-switch .form-check-input {
+    cursor: pointer;
+}
+
+.form-switch .switch-sm {
+    width: 2.1em;
+    height: 1.1em;
+}
+
+.form-switch .switch-lg {
+    width: 3.4em;
+    height: 1.7em;
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--uai-blue);
+    border-color: var(--uai-blue);
+}
+
+.form-switch .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* ===== TEMA DEFAULT ===== */
+body.theme-default .uai-switch-field {
+    background: #ffffff;
+    color: #071f45;
+    border-color: rgba(7, 31, 69, 0.22);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(7, 31, 69, 0.04),
+        0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+body.theme-default .uai-switch-label {
+    background: #ffffff;
+    color: #0b3b75;
+    border: 1px solid rgba(11, 59, 117, 0.22);
+}
+
+body.theme-default .form-switch .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(11, 59, 117, 0.15);
+}
+
+/* ===== TEMA BLUE ===== */
+body.theme-blue .uai-switch-field {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+body.theme-blue .uai-switch-label {
+    background: #071f45;
+    color: #ffffff;
+}
+
+/* ===== TEMA GREEN ===== */
+body.theme-green .uai-switch-field {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+body.theme-green .uai-switch-label {
+    background: #0f6f5c;
+    color: #ffffff;
+}

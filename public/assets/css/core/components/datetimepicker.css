@@ -1,0 +1,86 @@
+/* ========================================
+   DATE TIME PICKER UAI - BASE
+======================================== */
+.tempus-dominus-widget { 
+    border-radius: 12px !important; 
+    overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important; 
+}
+.tempus-dominus-widget .calendar-header { border-radius: 12px 12px 0 0; padding: 6px 4px; font-weight: 700; }
+.tempus-dominus-widget .calendar-header .previous, .tempus-dominus-widget .calendar-header .next,
+.tempus-dominus-widget .calendar-header .picker-switch { color: #ffffff !important; border-radius: 8px; }
+.tempus-dominus-widget .calendar-header .previous:hover, .tempus-dominus-widget .calendar-header .next:hover,
+.tempus-dominus-widget .calendar-header .picker-switch:hover { background: rgba(255, 255, 255, 0.14) !important; }
+.tempus-dominus-widget .dow { font-weight: 700; }
+.tempus-dominus-widget .day { border-radius: 8px; }
+.tempus-dominus-widget .active, .tempus-dominus-widget .active:hover {
+    color: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+/* ========================================
+   DATE TIME PICKER UAI - THEME DEFAULT
+======================================== */
+body.theme-default .tempus-dominus-widget {
+    background: #ffffff !important;
+    color: #071f45 !important;
+    border: 1px solid rgba(7, 31, 69, 0.18) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18) !important;
+}
+body.theme-default .tempus-dominus-widget .calendar-header { background: #071f45 !important; color: #ffffff !important; }
+body.theme-default .tempus-dominus-widget .picker-switch, body.theme-default .tempus-dominus-widget .toolbar,
+body.theme-default .tempus-dominus-widget button { color: #071f45 !important; }
+body.theme-default .tempus-dominus-widget .calendar-header .picker-switch,
+body.theme-default .tempus-dominus-widget .calendar-header button { color: #ffffff !important; }
+body.theme-default .tempus-dominus-widget .dow { color: #6b7280 !important; }
+body.theme-default .tempus-dominus-widget .day { color: #071f45 !important; }
+body.theme-default .tempus-dominus-widget .day:hover { background: rgba(11, 59, 117, 0.10) !important; }
+body.theme-default .tempus-dominus-widget .old, body.theme-default .tempus-dominus-widget .new { color: #9ca3af !important; }
+body.theme-default .tempus-dominus-widget .active, body.theme-default .tempus-dominus-widget .active:hover {
+    background: linear-gradient(135deg, #071f45, #0b3b75) !important;
+}
+
+/* ========================================
+   DATE TIME PICKER UAI - THEME BLUE
+======================================== */
+body.theme-blue .tempus-dominus-widget {
+    background: #071f45 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+body.theme-blue .tempus-dominus-widget .calendar-header {
+    background: var(--uai-blue-light) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.theme-blue .tempus-dominus-widget .dow { color: rgba(255, 255, 255, 0.65) !important; }
+body.theme-blue .tempus-dominus-widget .day { color: #ffffff !important; }
+body.theme-blue .tempus-dominus-widget .day:hover { background: var(--uai-blue-light) !important; }
+body.theme-blue .tempus-dominus-widget .old, body.theme-blue .tempus-dominus-widget .new {
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+body.theme-blue .tempus-dominus-widget .active, body.theme-blue .tempus-dominus-widget .active:hover {
+    background: var(--uai-blue-light) !important;
+}
+
+/* ========================================
+   DATE TIME PICKER UAI - THEME GREEN
+======================================== */
+body.theme-green .tempus-dominus-widget {
+    background: #0f6f5c !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+body.theme-green .tempus-dominus-widget .calendar-header {
+    background: var(--uai-green) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.theme-green .tempus-dominus-widget .dow { color: rgba(255, 255, 255, 0.75) !important; }
+body.theme-green .tempus-dominus-widget .day { color: #ffffff !important; }
+body.theme-green .tempus-dominus-widget .day:hover { background: rgba(255, 255, 255, 0.12) !important; }
+body.theme-green .tempus-dominus-widget .old, body.theme-green .tempus-dominus-widget .new {
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+body.theme-green .tempus-dominus-widget .active, body.theme-green .tempus-dominus-widget .active:hover {
+    background: linear-gradient(135deg, #14b8a6, #2dd4bf) !important;
+}

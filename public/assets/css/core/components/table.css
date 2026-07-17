@@ -1,0 +1,159 @@
+/* ========================================
+   TABLAS UAI - GENERAL
+======================================== */
+.table-uai {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--theme-text);
+    --bs-table-border-color: var(--theme-border);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.14);
+    --bs-table-hover-color: var(--theme-text);
+
+    width: 100%;
+    margin: 0 auto;
+    color: var(--theme-text);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.10);
+    box-shadow: 2px 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.table-uai .table { margin-bottom: 0; }
+.table-uai thead { box-shadow: 0 4px 12px rgba(7, 31, 69, 0.15); }
+.table-uai thead th {
+    padding: 12px;
+    border: 0;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.table-uai thead th:first-child { border-top-left-radius: 12px; }
+.table-uai thead th:last-child { border-top-right-radius: 12px; }
+.table-uai tbody td { padding: 12px; font-size: 13px; vertical-align: middle; }
+.table-uai tbody tr:last-child td { border-bottom: none; }
+.table-uai tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+.table-uai tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+
+/* ========================================
+   TABLAS UAI - THEME DEFAULT
+======================================== */
+body.theme-default .table-uai {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #071f45;
+    --bs-table-hover-bg: #eef3f8;
+    --bs-table-hover-color: #071f45;
+
+    background: #ffffff;
+    box-shadow: 0 6px 14px rgba(7, 31, 69, 0.12);
+}
+body.theme-default .table-uai thead th { background: linear-gradient(135deg, #071f45, #0b3b75); color: #ffffff; }
+
+/* ========================================
+   TABLAS UAI - THEME BLUE
+======================================== */
+body.theme-blue .table-uai {
+    --bs-table-bg: rgba(255, 255, 255, 0.10);
+    --bs-table-color: #ffffff;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.18);
+    --bs-table-hover-color: #ffffff;
+}
+body.theme-blue .table-uai thead th { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+
+/* ========================================
+   TABLAS UAI - THEME GREEN
+======================================== */
+body.theme-green .table-uai {
+    --bs-table-bg: rgba(255, 255, 255, 0.10);
+    --bs-table-color: #ffffff;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.18);
+    --bs-table-hover-color: #ffffff;
+}
+body.theme-green .table-uai thead th { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+
+/* ========================================
+   BADGES UAI - GENERAL
+======================================== */
+.badge { padding: 6px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.badge-uai-success { background: linear-gradient(135deg, #0f766e, #14b8a6); color: #ffffff; }
+.badge-uai-warning { background: linear-gradient(135deg, #f59e0b, #facc15); color: #071f45; }
+.badge-uai-danger { background: linear-gradient(135deg, #b91c1c, #ef4444); color: #ffffff; }
+.badge-uai-info { background: linear-gradient(135deg, #071f45, #0b3b75); color: #ffffff; }
+
+/* ========================================
+   PAGINACIÓN UAI - GENERAL
+======================================== */
+.uai-pagination-info-box, .uai-pagination-limit-box {
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.10);
+}
+.uai-pagination-info-box { font-size: 12px; color: var(--theme-text); white-space: nowrap; }
+.uai-pagination-info-label, .uai-pagination-limit-box label {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    color: #ffffff;
+}
+.uai-pagination-info-label strong { margin: 0 2px; font-weight: 900; }
+.uai-pagination-limit-box { gap: 8px; }
+.uai-pagination-limit-box select {
+    height: 34px;
+    min-width: 68px;
+    padding: 6px 28px 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    outline: none;
+    cursor: pointer;
+}
+.uai-pagination-limit-box select option { background: #ffffff; color: #071f45; }
+
+/* ========================================
+   PAGINACIÓN UAI - THEME DEFAULT
+======================================== */
+body.theme-default .uai-pagination-info-box,
+body.theme-default .uai-pagination-limit-box { background: #ffffff; border-color: rgba(7, 31, 69, 0.14); }
+body.theme-default .uai-pagination-info-label, body.theme-default .uai-pagination-info-box span,
+body.theme-default .uai-pagination-limit-box label {
+    background: linear-gradient(135deg, #071f45, #0b3b75);
+    color: #ffffff;
+}
+body.theme-default .uai-pagination-info-box strong { color: #ffffff; }
+body.theme-default .uai-pagination-limit-box select {
+    background: #ffffff;
+    color: #071f45;
+    border: 1px solid rgba(7, 31, 69, 0.18);
+}
+
+/* ========================================
+   PAGINACIÓN UAI - THEME BLUE
+======================================== */
+body.theme-blue .uai-pagination-info-label, body.theme-blue .uai-pagination-info-box span,
+body.theme-blue .uai-pagination-limit-box label { background: rgba(7, 31, 69, 0.75); color: #ffffff; }
+
+/* ========================================
+   PAGINACIÓN UAI - THEME GREEN
+======================================== */
+body.theme-green .uai-pagination-info-label, body.theme-green .uai-pagination-info-box span,
+body.theme-green .uai-pagination-limit-box label {
+    background: linear-gradient(135deg, #065f46, #0f766e);
+    color: #ffffff;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+@media (max-width: 576px) {
+    .uai-pagination-info-box, .uai-pagination-limit-box { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,127 @@
+/* ===== THEME VARIABLES ===== */
+body.theme-default {
+    --theme-body-bg:
+        linear-gradient(90deg, rgba(7, 32, 69, 0.05), rgba(255, 255, 255, 0.96) 35%, rgba(255, 255, 255, 0.98)),
+        #f4f7fb;
+    --theme-sidebar-bg: #071f45;
+    --theme-navbar-bg: #ffffff;
+    --theme-card-bg: #ffffff;
+    --theme-text: #071f45;
+    --theme-muted: #6b7280;
+    --theme-border: rgba(7, 31, 69, 0.12);
+    --dropdown-bg: #071f45;
+    --dropdown-bg-alt: #0b3b75;
+    --dropdown-text: #ffffff;
+    --dropdown-border: rgba(255, 255, 255, 0.15);
+}
+body.theme-blue {
+    --theme-body-bg: linear-gradient(135deg, #061b3a 0%, #003b73 40%, #0077b6 70%, #4f46e5 100%);
+    --theme-sidebar-bg: #071f45;
+    --theme-navbar-bg: #071f45;
+    --theme-card-bg: rgba(0, 0, 0, 0.22);
+    --theme-text: #ffffff;
+    --theme-muted: rgba(255, 255, 255, 0.72);
+    --theme-border: rgba(255, 255, 255, 0.14);
+}
+body.theme-green {
+    --theme-body-bg: #168a73;
+    --theme-sidebar-bg: #0f6f5c;
+    --theme-navbar-bg: #0f6f5c;
+    --theme-card-bg: rgba(0, 0, 0, 0.18);
+    --theme-text: #ffffff;
+    --theme-muted: rgba(255, 255, 255, 0.72);
+    --theme-border: rgba(255, 255, 255, 0.14);
+}
+
+/* ===== APPLY THEME ===== */
+body.theme-default, body.theme-blue, body.theme-green {
+    background: var(--theme-body-bg);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: var(--theme-text);
+}
+/* ===== DROPDOWN FUERTE POR TEMA ===== */
+/* AZUL */
+body.theme-blue { --dropdown-bg: #0b3b75; --dropdown-bg-alt: #0f4c8a; }
+/* VERDE */
+body.theme-green { --dropdown-bg: #1f6f5c; --dropdown-bg-alt: #268a72; }
+/* DEFAULT (claro) */
+body.theme-default {
+    --dropdown-bg: #ffffff;
+    --dropdown-bg-alt: #f4f7fb;
+    --dropdown-text: #071f45;
+    --dropdown-border: rgba(0, 0, 0, 0.12);
+}
+/* Content */
+.app-content { color: var(--theme-text); }
+#pageTitle, .app-header h1, .app-header h2, .app-header h3,
+.app-header h4, .app-header h5, .app-header h6 { color: var(--theme-text); }
+/* Cards */
+.card { background: var(--theme-card-bg); color: var(--theme-text); border: none; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10); }
+.card-header { color: var(--theme-text); border-bottom: 1px solid var(--theme-border); }
+.card-body { color: var(--theme-text); }
+body.theme-default .card { box-shadow: 0 2px 12px rgba(7, 31, 69, 0.10); }
+body.theme-default .card-header {
+    background: linear-gradient(135deg, #071f45, #0b3b75);
+    color: #ffffff;
+    border-bottom: none;
+    font-weight: 800;
+}
+body.theme-default .card-header strong, body.theme-default .card-header span,
+body.theme-default .card-header i { color: #ffffff; }
+body.theme-default .card { border-radius: 12px; overflow: hidden; }
+body.theme-default .card-header { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+/* Forms */
+.form-control, .form-select { background-color: rgba(255, 255, 255, 0.18); color: var(--theme-text); border-color: var(--theme-border); }
+body.theme-default .form-control,
+body.theme-default .form-select { background-color: #eef3f8; color: #071f45; }
+.form-control::placeholder { color: var(--theme-muted); }
+/* Footer */
+.footer { color: var(--theme-text); border-top: 1px solid var(--theme-border); }
+
+/* ===== THEME SWITCHER ===== */
+.theme-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: #000;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 999;
+    transition: var(--transition-base);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+.theme-btn:hover { opacity: .9; }
+.theme-panel {
+    position: fixed;
+    right: -230px;
+    bottom: 140px;
+    width: 210px;
+    background: var(--theme-card-bg);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-radius: 8px;
+    padding: 12px;
+    transition: var(--transition-base);
+    z-index: 998;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+.theme-panel.open { right: 20px; }
+.theme-option {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 7px;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--theme-text);
+    border-radius: 4px;
+    cursor: pointer;
+}
+body.theme-default .theme-option { background: #f1f5f9; color: #1f2937; }
+.theme-option:hover { opacity: .85; }

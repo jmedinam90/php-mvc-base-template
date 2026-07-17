@@ -1,0 +1,154 @@
+/* ===== SELECT ===== */
+.form-floating-uai .form-select {
+    height: 48px;
+    padding: 14px 14px 8px 46px;
+    color: var(--theme-text);
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 14px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+.form-floating-uai .form-select:focus {
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Label flotante fijo para select */
+.form-floating-uai .form-select+label {
+    top: -9px;
+    transform: none;
+    font-size: 12px;
+    color: #ffffff;
+    background: #071f45;
+    padding: 2px 8px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Icono en select */
+.form-floating-uai .form-select~.form-icon {
+    left: 25px;
+    color: var(--theme-muted);
+}
+
+/* Focus icono */
+.form-floating-uai .form-select:focus~.form-icon {
+    color: #ffffff;
+}
+
+
+/* ===== SELECT OPTIONS ===== */
+.form-floating-uai .form-select option { background: #ffffff; color: #071f45; }
+body.theme-blue .form-floating-uai .form-select,
+body.theme-green .form-floating-uai .form-select { background-color: rgba(255, 255, 255, 0.16); color: #ffffff; }
+body.theme-blue .form-floating-uai .form-select option,
+body.theme-green .form-floating-uai .form-select option { background: #ffffff; color: #071f45; }
+
+
+/* ===== SELECT2 BASE ===== */
+.select2-container--default .select2-selection--single {
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+}
+
+/* Texto */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--theme-text);
+    line-height: normal;
+}
+
+/* Flecha */
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: 100%; }
+
+/* Focus */
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== DROPDOWN ===== */
+.select2-dropdown {
+    border-radius: 10px;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Lista */
+.select2-results__options { background: #ffffff; }
+
+/* Item */
+.select2-results__option { color: #071f45; padding: 10px 14px; }
+
+/* Hover */
+.select2-results__option--highlighted { background: #0b3b75 !important; color: #ffffff; }
+.select2-container--default .select2-selection--multiple {
+    min-height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: var(--uai-blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: #fff;
+    margin-right: 6px;
+}
+body.theme-default .select2-container--default .select2-selection--multiple {
+    background: #fff;
+    border-color: rgba(7, 31, 69, 0.22);
+}
+
+/* ===== TEMA DEFAULT ===== */
+body.theme-default .select2-container--default .select2-selection--single {
+    background: #ffffff;
+    color: #071f45;
+    border-color: rgba(7, 31, 69, 0.22);
+}
+
+body.theme-default .form-floating-uai .form-select+label {
+    background: #ffffff;
+    color: #0b3b75;
+    border: 1px solid rgba(11, 59, 117, 0.22);
+}
+body.theme-default .form-floating-uai .form-select:focus~.form-icon {
+    color: #0b3b75;
+}
+
+/* ===== TEMA BLUE ===== */
+body.theme-blue .select2-container--default .select2-selection--single {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+body.theme-blue .form-floating-uai .form-select+label {
+    background: #071f45;
+    color: #ffffff;
+}
+
+/* ===== TEMA GREEN ===== */
+body.theme-green .select2-container--default .select2-selection--single {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+body.theme-green .form-floating-uai .form-select+label {
+    background: #0f6f5c;
+    color: #ffffff;
+}
+

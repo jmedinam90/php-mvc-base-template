@@ -1,0 +1,10 @@
+/* Core */
+
+@import url('./core/base.css');
+@import url('./core/layout.css');
+@import url('./core/navbar.css');
+@import url('./core/sidebar.css');
+@import url('./core/components.css');
+@import url('./core/theme.css');
+@import url('./core/utilities.css');
+@import url('./core/footer.css');

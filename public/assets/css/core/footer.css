@@ -1,0 +1,124 @@
+/* ========================================
+   FOOTER
+======================================== */
+.app-footer {
+    position: fixed;
+    left: var(--sidebar-width);
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    padding: 0 15px;
+    background: transparent;
+    color: var(--theme-text);
+    border-top: 1px solid var(--theme-border);
+    font-size: 13px;
+    z-index: 1020;
+    transition: var(--transition-base);
+}
+.app-footer .footer-left { margin: auto; }
+#wrapper.toggled .app-footer { left: var(--sidebar-collapsed-width); }
+.app-footer .container-fluid { height: 100%; }
+
+/* ========================================
+   BACK TO TOP
+======================================== */
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    background: var(--uai-blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    z-index: 3000;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+}
+.back-to-top:hover { transform: translateY(-3px); }
+
+/* ========================================
+   THEME PREVIEW
+======================================== */
+.theme-option { display: flex; align-items: center; }
+.theme-preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+/* DEFAULT (izquierda azul / derecha blanco) */
+.theme-default-preview { background: linear-gradient(to right, #0b3b75 50%, #ffffff 50%); }
+/* AZUL institucional */
+.theme-blue-preview { background: linear-gradient(180deg, #071f45, #0b3b75); }
+/* VERDE bandera */
+.theme-green-preview { background: linear-gradient(180deg, #1e7f5c, #28a745); }
+/* texto */
+.theme-label { font-size: 14px; }
+
+/* ========================================
+   THEME SWITCHER
+======================================== */
+#themeSwitcher {
+    position: fixed;
+    right: 20px;
+    bottom: 90px;
+    z-index: 3000;
+}
+/* Botón engrane */
+.theme-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--uai-blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+/* Panel */
+.theme-panel {
+    position: absolute;
+    bottom: 50px;
+    right: 0;
+    width: 75px;
+    padding: 10px;
+    background: var(--dropdown-bg);
+    color: var(--dropdown-text);
+    border: 1px solid var(--dropdown-border);
+    border-radius: 6px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    display: none;
+}
+.theme-panel.open { display: block; }
+/* Opciones */
+.theme-option {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: var(--dropdown-text);
+    text-align: left;
+    cursor: pointer;
+}
+.theme-option:hover { background: var(--dropdown-bg-alt); }
+
+/* ========================================
+   FOOTER RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+    .app-footer { left: 0; height: 36px; padding: 0 10px; font-size: 12px; }
+    #wrapper.mobile-sidebar-open .app-footer { left: var(--sidebar-width); }
+    .app-footer .container-fluid { padding: 0; }
+    .app-footer .footer-right { display: none; }
+    .app-footer .footer-left { margin: auto; text-align: center; }
+}

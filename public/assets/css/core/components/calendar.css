@@ -1,0 +1,67 @@
+/* ========================================
+   CALENDARIO UAI
+======================================== */
+
+#calendarUai {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 15px;
+    color: var(--theme-text);
+}
+
+.fc {
+    color: var(--theme-text);
+}
+
+.fc .fc-toolbar-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fc .fc-button {
+    background: var(--uai-blue);
+    border-color: var(--uai-blue);
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.fc .fc-button:hover {
+    background: var(--uai-blue-light);
+    border-color: var(--uai-blue-light);
+}
+
+.fc .fc-daygrid-day-number,
+.fc .fc-col-header-cell-cushion {
+    color: var(--theme-text);
+    text-decoration: none;
+}
+
+.fc .fc-daygrid-day {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.fc .fc-day-today {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.fc-event {
+    border: none;
+    border-radius: 6px;
+    padding: 2px 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Tema claro */
+body.theme-default #calendarUai {
+    background: #ffffff;
+}
+
+body.theme-default .fc .fc-daygrid-day {
+    background: #ffffff;
+}
+
+body.theme-default .fc .fc-day-today {
+    background: #eef3f8 !important;
+}

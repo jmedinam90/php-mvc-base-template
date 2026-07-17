@@ -1,0 +1,66 @@
+/* ========================================
+   WIZARD UAI
+======================================== */
+.uai-steps { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.uai-step { flex: 1; position: relative; text-align: center; color: var(--theme-muted); }
+.uai-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.18);
+    z-index: 0;
+}
+.uai-step span {
+    position: relative;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--theme-text);
+    font-weight: 800;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    transition: all 0.2s ease;
+}
+.uai-step p { margin: 8px 0 0; font-size: 13px; font-weight: 700; }
+.uai-step.active span { background: linear-gradient(135deg, #071f45, #0b3b75); color: #fff; }
+.uai-step.active p { color: var(--theme-text); }
+.uai-step.completed span { background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff; }
+.uai-step.completed span::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+}
+.uai-step.completed span { font-size: 0; }
+.uai-step.completed span::before { font-size: 14px; }
+.uai-step.completed:not(:last-child)::after {
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+.uai-step-content {
+    display: none;
+    padding: 18px;
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.uai-step-content.active { display: block; animation: wizardFade 0.2s ease; }
+.uai-wizard-actions { display: flex; justify-content: flex-end; gap: 10px; }
+body.theme-default .uai-step:not(:last-child)::after { background: rgba(7, 31, 69, 0.16); }
+body.theme-default .uai-step-content { background: #ffffff; }
+
+@keyframes wizardFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .uai-step p { font-size: 11px; }
+    .uai-wizard-actions { flex-direction: column-reverse; }
+    .uai-wizard-actions .btn { width: 100%; justify-content: center; }
+}

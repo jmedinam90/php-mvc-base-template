@@ -1,0 +1,65 @@
+/* ===== CONTENEDOR ===== */
+#wrapper { display: flex; min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    z-index: 1100;
+}
+
+/* ===== NAVBAR ===== */
+.app-navbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    height: var(--navbar-height);
+    z-index: 1200;
+    transition: var(--transition-base);
+    /* min-height: calc(100vh - var(--navbar-height)); */
+    padding-bottom: 70px; /* espacio para footer */
+}
+
+/* ===== CONTENIDO ===== */
+.app-header { margin-bottom: 15px; }
+.app-content {
+    margin-top: var(--navbar-height);
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    padding: 25px;
+    transition: var(--transition-base);
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+/* ===== COLAPSADO ===== */
+#wrapper.toggled #sidebar { width: var(--sidebar-collapsed-width); }
+#wrapper.toggled .app-navbar {
+    left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+}
+#wrapper.toggled .app-content {
+    margin-left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+}
+.app-workspace, #workspace { width: 100%; min-height: calc(100vh - var(--navbar-height) - 50px); }
+
+@media (max-width: 768px) {
+    .app-content {
+        margin-top: var(--navbar-height);
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px 80px 15px;
+        position: relative;
+        z-index: 1;
+    }
+    .app-navbar { left: 0; width: 100%; z-index: 1200; }
+    #sidebar { z-index: 1300; }
+    #wrapper.mobile-sidebar-open .app-navbar {
+        left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+    }
+}

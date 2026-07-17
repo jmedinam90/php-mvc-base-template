@@ -1,0 +1,15 @@
+/* ===== TABS UAI ===== */
+.uai-tabs { border-bottom: 1px solid var(--theme-border); }
+.uai-tabs .nav-link {
+    color: var(--theme-text);
+    font-weight: 700;
+    border: none;
+    border-radius: 8px 8px 0 0;
+}
+.uai-tabs .nav-link.active { background: var(--uai-blue); color: #fff; }
+.uai-tab-content {
+    padding: 18px;
+    border: 1px solid var(--theme-border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+}

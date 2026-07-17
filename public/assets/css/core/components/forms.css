@@ -1,0 +1,311 @@
+/* ========================================
+   FORMULARIOS UAI
+======================================== */
+@import url('./select.css');
+@import url('./switch.css');
+@import url('./fileinput.css');
+@import url('./datetimepicker.css');
+
+.form-floating-uai { position: relative; }
+.uai-radio-field span.required::before, .uai-switch-field span.required::before, 
+.form-floating-uai label.required::before {
+    content: "*";
+    color: var(--theme-text);
+    font-size: 15px;
+    font-weight: 900;
+    line-height: normal;
+}
+.form-floating-uai label.required, .uai-radio-field span.required
+.uai-switch-field span.required { display: inline-flex; align-items: center; gap: 3px; }
+
+/* ===== INPUT ===== */
+.form-floating-uai .form-control {
+    height: 48px;
+    padding: 14px 14px 8px 46px;
+    color: var(--theme-text);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 14px rgba(0, 0, 0, 0.12);
+    transition: all 0.2s ease;
+}
+.form-floating-uai .form-control::placeholder { color: transparent; }
+
+/* ===== TEXTAREA ===== */
+.form-floating-uai.textarea .form-control { height: auto; min-height: 110px; padding-top: 22px; resize: vertical; }
+
+/* ===== ICONO ===== */
+.form-floating-uai .form-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--theme-muted);
+    font-size: 16px;
+    z-index: 2;
+    transition: all 0.2s ease;
+}
+.form-floating-uai.textarea .form-icon { top: 28px; }
+.form-floating-uai label {
+    position: absolute;
+    left: 46px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--theme-muted);
+    background: transparent;
+    box-shadow: none;
+    padding: 0 6px;
+    border-radius: 6px;
+    pointer-events: none;
+    transition: all 0.18s ease;
+    z-index: 5;
+}
+.form-floating-uai .form-control:focus + label,
+.form-floating-uai .form-control:not(:placeholder-shown) + label {
+    top: -9px;
+    transform: none;
+    font-size: 12px;
+    color: #ffffff;
+    background: #071f45;
+    padding: 2px 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== FOCUS ===== */
+.form-floating-uai .form-control:focus {
+    color: var(--theme-text);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.75);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== ICONO ACTIVO ===== */
+.form-floating-uai .form-control:focus~.form-icon { color: var(--theme-text); }
+
+/* ===== LABEL SIMPLE ===== */
+.form-label-uai {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text);
+}
+
+/* ===== CHECK / RADIO ===== */
+.form-check-label { color: var(--theme-text); font-size: 14px; font-weight: 500; }
+.form-check-input { cursor: pointer; }
+.form-check-input:checked { background-color: var(--uai-blue); border-color: var(--uai-blue); }
+.form-check-input:focus { box-shadow: 0 0 0 3px rgba(11, 59, 117, 0.18); }
+
+/* ========================================
+   TEMA DEFAULT
+======================================== */
+
+body.theme-default .form-floating-uai .form-control,
+body.theme-default .form-select {
+    background: #ffffff;
+    color: #071f45;
+    border-color: rgba(7, 31, 69, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(7, 31, 69, 0.04), 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Tema claro arriba */
+body.theme-default .form-floating-uai .form-control:focus + label,
+body.theme-default .form-floating-uai .form-control:not(:placeholder-shown) + label {
+    background: #ffffff;
+    color: #0b3b75;
+    border: 1px solid rgba(11, 59, 117, 0.22);
+}
+
+/* Tema verde arriba */
+body.theme-green .form-floating-uai .form-control:focus + label,
+body.theme-green .form-floating-uai .form-control:not(:placeholder-shown) + label {
+    background: #0f6f5c;
+    color: #ffffff;
+}
+body.theme-default .form-floating-uai .form-control:focus,
+body.theme-default .form-select:focus {
+    border-color: #0b3b75;
+    box-shadow: 0 0 0 3px rgba(11, 59, 117, 0.15), 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+body.theme-default .form-floating-uai label {
+    background: #ffffff;
+    color: #0b3b75;
+    border: 1px solid rgba(11, 59, 117, 0.22);
+}
+body.theme-default .form-floating-uai .form-icon { color: #6b7280; }
+
+/* ========================================
+   TEMA GREEN
+======================================== */
+body.theme-green .form-floating-uai label { background: #0f6f5c; }
+
+/* ========================================
+   TEMA BLUE
+======================================== */
+body.theme-blue .form-floating-uai label { background: #071f45; }
+
+/* ===== RADIO CARD UAI ===== */
+.uai-radio-field {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    color: var(--theme-text);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+.uai-radio-label {
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #071f45;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+.uai-radio-options { flex: 1; min-width: 0; display: flex; gap: 8px; }
+.uai-radio-option {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 4px 10px;
+    color: var(--theme-text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.uai-radio-option:hover { color: #ffffff; background: rgba(255, 255, 255, 0.14); }
+.btn-check:checked+.uai-radio-option {
+    color: #ffffff;
+    background: linear-gradient(135deg, #071f45, #0b3b75);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.uai-radio-option-text { white-space: nowrap; }
+.btn-check:checked+.uai-radio-option:hover { background: linear-gradient(135deg, #0b3b75, #115ca8); }
+
+/* ===== RADIO CARD UAI - TEMA DEFAULT ===== */
+body.theme-default .uai-radio-field {
+    background: #ffffff;
+    color: #071f45;
+    border-color: rgba(7, 31, 69, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(7, 31, 69, 0.04), 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+body.theme-default .uai-radio-label {
+    background: #ffffff;
+    color: #0b3b75;
+    border: 1px solid rgba(11, 59, 117, 0.22);
+}
+body.theme-default .uai-radio-option {
+    color: #0b3b75;
+    background: rgba(11, 59, 117, 0.06);
+    border-color: rgba(11, 59, 117, 0.18);
+}
+body.theme-default .uai-radio-option:hover { background: rgba(11, 59, 117, 0.12); }
+
+/* ===== RADIO CARD UAI - TEMA GREEN ===== */
+body.theme-green .uai-radio-label { background: #0f6f5c; color: #ffffff; }
+
+/* ===== RADIO CARD UAI - TEMA BLUE ===== */
+body.theme-blue .uai-radio-label { background: #071f45; color: #ffffff; }
+
+/* ===== BOTONES BASE ===== */
+.btn {
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+    transition: all 0.18s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 9px 18px rgba(0, 0, 0, 0.32); }
+.btn:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24); }
+
+/* PRIMARY - consultar / buscar / abrir vista */
+.btn-primary {
+    background: linear-gradient(135deg, #071f45, #0b3b75);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+.btn-primary:hover,
+.btn-primary:focus { background: linear-gradient(135deg, #0b3b75, #115ca8); color: #fff; }
+
+/* SUCCESS - guardar / confirmar */
+.btn-success {
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+}
+.btn-success:hover,
+.btn-success:focus { background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #fff; }
+
+/* WARNING - editar / advertencia */
+.btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #facc15);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #071f45;
+}
+.btn-warning:hover,
+.btn-warning:focus { background: linear-gradient(135deg, #d97706, #facc15); color: #071f45; }
+
+/* DANGER - eliminar / cancelar crítico */
+.btn-danger {
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+}
+.btn-danger:hover,
+.btn-danger:focus { background: linear-gradient(135deg, #991b1b, #dc2626); color: #fff; }
+
+/* Disabled */
+.btn:disabled,
+.btn.disabled { opacity: 0.55; transform: none; box-shadow: none; cursor: not-allowed; }
+
+/* ===== OPCIONAL: VARIANTE PARA TEMAS OSCUROS ===== */
+body.theme-blue .btn-primary,
+body.theme-green .btn-primary { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+body.theme-blue .btn-success,
+body.theme-green .btn-success { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+body.theme-blue .btn-danger,
+body.theme-green .btn-danger { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+
+/* ===== ACCIONES FORMULARIO ===== */
+.uai-actions { overflow-x: auto; }
+.uai-actions .btn { white-space: nowrap; }
+
+@media (max-width: 576px) {
+    /* ===== RADIO CARD UAI - RESPONSIVE ===== */
+    .uai-radio-field { gap: 8px; padding: 6px 8px; }
+    .uai-radio-label { font-size: 12px; padding: 2px 7px; }
+    .uai-radio-option { padding: 4px 8px; }
+    .uai-radio-option i { margin: 0 !important; font-size: 15px; }
+
+    /* Botones */
+    .uai-actions { gap: 6px !important; }
+    .uai-actions .btn { padding: 7px 10px; font-size: 12px; gap: 5px; }
+    .uai-actions .btn i { margin: 0; font-size: 14px; }
+}

@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Gotham";
+  src: url("../fonts/gotham/GothamOffice-Regular.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Gotham-italic";
+    src: url("../fonts/gotham/GothamOffice-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Gotham-bold";
+    src: url("../fonts/gotham/GothamOffice-Bold.otf") format("opentype");
+  font-weight: 700;
+}

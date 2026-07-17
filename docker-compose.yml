@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${APP_NAME}_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT}:80"
+    env_file:
+      - .env
+    volumes:
+      # Persistencia de logs fuera del contenedor
+      - ./src/logs:/var/www/html/src/logs
+      # Persistencia de recursos o creaciones (opcional)
+      # - ./src/resources:/var/www/html/src/resources
+    networks:
+      - uai_network
+
+networks:
+  uai_network:
+    external: true
